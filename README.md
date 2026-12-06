@@ -7,6 +7,7 @@
 | [Project 1](cs585/README.md#project-1) | Java 8, Maven, Apache Hadoop MapReduce 3.4.2, Apache Pig | Relational joins & demographic aggregations over synthetic customer/transaction CSVs | `CustomerJoin`, `CountrySummary`, `AgeRangeSummary`, 3 Pig scripts | [`cs585/project1`](cs585/project1) |
 | [Project 2](cs585/README.md#project-2) | Java 8, Maven, Apache Hadoop MapReduce 3.4.2 | Iterative clustering & grid-partitioned spatial analytics in 2D space | `KMeansClustering`, `OutlierDetection`, `SpatialJoin` | [`cs585/project2`](cs585/project2) |
 | [Project 3](cs585/README.md#project-3) | Scala 2.12.18, Java 8, sbt, Apache Spark Core 3.5.6 (RDDs) | Distributed RDD pipelines for spatial grid relative density & multi-step transaction analytics | `GridCellJob`, `TransactionJob` | [`cs585/project3`](cs585/project3) |
+| [Project 4](cs585/README.md#project-4) | MongoDB, mongosh, JavaScript | Document CRUD, aggregation pipelines, and hierarchical category models | `problem1.js`, `problem2.js`, `problem3.js`, `run_all.js` | [`cs585/project4`](cs585/project4) |
 
 ## DS552: Generative AI
 

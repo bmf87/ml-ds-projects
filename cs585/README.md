@@ -5,6 +5,7 @@
 | [Project 1](#project-1) | Java 8, Maven, Apache Hadoop MapReduce 3.4.2, Apache Pig | Relational joins & demographic aggregations over synthetic customer/transaction CSVs | `CustomerJoin`, `CountrySummary`, `AgeRangeSummary`, 3 Pig scripts | [`project1`](project1) |
 | [Project 2](#project-2) | Java 8, Maven, Apache Hadoop MapReduce 3.4.2 | Iterative clustering & grid-partitioned spatial analytics in 2D space | `KMeansClustering`, `OutlierDetection`, `SpatialJoin` | [`project2`](project2) |
 | [Project 3](#project-3) | Scala 2.12.18, Java 8, sbt, Apache Spark Core 3.5.6 (RDDs) | Distributed RDD pipelines for spatial grid relative density & multi-step transaction analytics | `GridCellJob`, `TransactionJob` | [`project3`](project3) |
+| [Project 4](#project-4) | MongoDB, mongosh, JavaScript | Document CRUD, aggregation pipelines, and hierarchical category models | `problem1.js`, `problem2.js`, `problem3.js`, `run_all.js` | [`project4`](project4) |
 
 ---
 
@@ -153,4 +154,38 @@ sbt -batch 'Test / runMain org.apache.spark.deploy.SparkSubmit --master local[2]
 bash run_gridCellJob.sh
 bash run_transactionJob.sh
 ```
+
+---
+
+## Project 4
+
+**Directory:** [`project4`](project4)
+
+**Stack:** MongoDB 5.2 or later, mongosh, JavaScript
+
+Project 4 uses MongoDB document operations and aggregation pipelines to analyze biographical records, then models and traverses a category hierarchy using parent and child references. MongoDB 5.2 or later is required for `$sortArray` in the contribution query.
+
+### Collections
+
+- **`bios`**: Initialized with 10 biographical documents from [`db.bios.init_collection.js`](project4/dml/db.bios.init_collection.js), then extended with Alex Chen and David Mark by [`db.bios.add_to_collection.js`](project4/dml/db.bios.add_to_collection.js). Records include names, contributions, and optionally dates and awards.
+- **`categories`**: Six category documents with parent references, initialized by [`db.categories_pr.model.js`](project4/dml/db.categories_pr.model.js).
+- **`categories2`**: The same category hierarchy with child references, initialized by [`db.categories2_cr.model.js`](project4/dml/db.categories2_cr.model.js).
+
+### Scripts and Queries
+
+- **[`problem1.js`](project4/src/problem1.js)**: Initializes and verifies `bios`; finds people with one or two awards or an `FP` contribution; adds comments to Alex Chen; uses `$lookup` to list people sharing each of Alex's contributions; and reports distinct award organizations after trimming whitespace.
+- **[`problem2.js`](project4/src/problem2.js)**: Uses aggregation pipelines to count award entries by award name, group document IDs by birth year (including a `No BirthDate` group), and count award entries by award year. Award years retain their stored types, so numeric and string years are separate groups.
+- **[`problem3.js`](project4/src/problem3.js)**: Initializes both category models; follows parent references to report MongoDB's ancestors and levels; traverses from `Books` to calculate tree height with the root at depth 1; and reports descendants in child-array order.
+- **[`run_all.js`](project4/run_all.js)**: Runs the three problem scripts sequentially and writes their printed output to `output.txt`. It records caught errors in the output file.
+
+### Run (Project 4)
+
+The scripts use the fixed directory `/home/cs585/shared_folder/project4`. Place the project there or update the hard-coded paths in `run_all.js`, `src/problem1.js`, and `src/problem3.js` before running. Connect `mongosh` to a MongoDB server and select a database intended for this project:
+
+```javascript
+use project4
+load("/home/cs585/shared_folder/project4/run_all.js")
+```
+
+**Warning:** Running all scripts drops and recreates the selected database's `bios`, `categories`, and `categories2` collections, and overwrites `output.txt`. Use a disposable database and preserve any output you need first. To run individual scripts, load them from `src/` in order; `problem2.js` expects the `bios` data initialized by `problem1.js`.
 
